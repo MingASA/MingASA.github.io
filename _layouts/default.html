@@ -4,16 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}MingASA</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=d664544">
   <link rel="icon" href="/m.svg">
 </head>
-<body>
-  <nav aria-label="Main">
-    {% assign sections = 'about,thoughts,projects,guestbook' | split: ',' %}
-    {% for item in sections %}
-      <a href="/{% unless item == 'about' %}{{ item }}/{% endunless %}"{% if page.section == item %} aria-current="page"{% endif %}>{{ item }}</a>
-    {% endfor %}
-  </nav>
-  <main>{{ content }}</main>
+<body class="w-full p-6 sm:p-10 md:p-14 text-sm leading-6 sm:text-[15px] sm:leading-7 md:text-base md:leading-7 text-rurikon-500 antialiased">
+<div class="flex flex-col mobile:flex-row">
+<nav aria-label="Main" class="mobile:mr-6 sm:mr-10 md:mr-14 w-full mobile:w-16">
+<ul class="lowercase text-right mobile:sticky top-6 sm:top-10 md:top-14 mb-6 mobile:mb-0 flex gap-2 justify-end mobile:block">
+{% assign sections = 'about,thoughts,projects,guestbook' | split: ',' %}
+{% for item in sections %}
+<li dir="rtl" class="-mx-2 transition-colors {% if page.section == item %}text-rurikon-800{% else %}text-rurikon-300 hover:text-rurikon-600{% endif %}">
+<a class="inline-block w-full px-2 focus-visible:outline focus-visible:outline-rurikon-400 focus-visible:rounded-xs focus-visible:outline-dotted focus-visible:text-rurikon-600" draggable="false" href="/{% unless item == 'about' %}{{ item }}/{% endunless %}"{% if page.section == item %} aria-current="page"{% endif %}>{{ item }}</a>
+</li>
+{% endfor %}
+</ul>
+</nav>
+<main class="relative flex-1 max-w-2xl [contain:inline-size]">
+<div class="absolute w-full h-px opacity-50 bg-rurikon-border right-0 mobile:right-auto mobile:left-0 mobile:w-px mobile:h-full mobile:opacity-100 mix-blend-multiply"></div>
+<article class="pl-0 pt-6 mobile:pt-0 mobile:pl-6 sm:pl-10 md:pl-14">{{ content }}</article>
+</main>
+</div>
 </body>
 </html>

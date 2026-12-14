@@ -1,0 +1,25 @@
+---
+layout: default
+section: guestbook
+title: Guestbook
+---
+<h1>Guestbook</h1>
+<form id="note" class="mb-14 overflow-hidden rounded-sm border border-rurikon-border focus-within:border-rurikon-200 bg-white transition-colors">
+<textarea name="message" required maxlength="1200" rows="3" aria-label="Message" placeholder="Leave a message…" class="block w-full min-w-0 bg-transparent px-3 py-2 text-sm leading-5 text-rurikon-600 placeholder:text-rurikon-300 outline-none py-2.5 field-sizing-content min-h-[calc(3lh+1.25rem)] max-h-[60vh] resize-none"></textarea>
+<div class="flex flex-col sm:flex-row border-t border-rurikon-border divide-y sm:divide-y-0 sm:divide-x divide-rurikon-border">
+<input name="author" aria-label="Name" placeholder="Name (optional)" maxlength="80" class="block w-full min-w-0 bg-transparent px-3 py-2 text-sm leading-5 text-rurikon-600 placeholder:text-rurikon-300 outline-none">
+<input name="reply" type="email" aria-label="Email" placeholder="Email (optional, private)" maxlength="254" class="block w-full min-w-0 bg-transparent px-3 py-2 text-sm leading-5 text-rurikon-600 placeholder:text-rurikon-300 outline-none">
+</div>
+<div class="flex items-center justify-between gap-3 border-t border-rurikon-border bg-rurikon-50/40 pl-3">
+<span class="text-xs leading-5 text-rurikon-400">Private · Opens your email app</span>
+<button class="shrink-0 cursor-pointer px-3 py-2 text-sm leading-5 text-rurikon-500 hover:text-rurikon-800">Open email</button>
+</div>
+</form>
+<script>
+document.getElementById('note').onsubmit = function(event) {
+  event.preventDefault()
+  const data = new FormData(this)
+  const body = ['message','author','reply'].map(key => data.get(key).trim()).filter(Boolean).join('\n\n')
+  if (data.get('message').trim()) location.href = 'mailto:mingasa7@gmail.com?subject=Guestbook&body=' + encodeURIComponent(body)
+}
+</script>
