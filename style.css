@@ -1024,15 +1024,19 @@ time {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-@media (prefers-reduced-motion:no-preference) {
-  @view-transition {
-    navigation: auto;
+/* Bind the shud.in page-in/page-out keyframes to separate route snapshots.
+   Only the article transitions. Keep the navigation and editor controls live. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { view-transition-name: none; }
+  [data-reading] {
+    view-transition-name: var(--reading-id, page-home);
+    view-transition-class: page-in page-out;
   }
-  nav {
-    view-transition-name: menu;
-  }
-  ::view-transition-group(*) {
-    animation-duration: .2s;
+  ::view-transition-group(*) { animation: none; }
+  ::view-transition { pointer-events: none; }
+  @supports not (view-transition-class: page-in) {
+    [data-reading] { animation: appear 0.6s ease 0.2s both; }
   }
 }
 @property --tw-divide-y-reverse {
