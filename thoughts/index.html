@@ -1,0 +1,11 @@
+---
+layout: default
+section: thoughts
+title: Thoughts
+---
+{% for post in site.posts %}
+<a class="entry" href="{{ post.url | escape }}"><span>{{ post.title | escape }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time></a>
+{% else %}
+<h1>Thoughts</h1>
+<p>No posts yet.</p>
+{% endfor %}

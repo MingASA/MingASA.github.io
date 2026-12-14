@@ -1,4 +1,4 @@
-name: Deploy Chirpy Blog
+name: Deploy MingASA
 
 on:
   push:
